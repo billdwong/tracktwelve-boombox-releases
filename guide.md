@@ -28,8 +28,8 @@ needs changing or has gone wrong.
 1. Flash Raspberry Pi OS Lite (64-bit) and boot the Pi on your network.
 2. If you have a DAC board, turn it on in `/boot/firmware/config.txt` with the `dtoverlay=` line
    its maker gives (`dtoverlay=hifiberry-dacplus`, for example), and reboot. A board that
-   identifies itself, such as the Raspberry Pi DAC+, needs no line at all. If the Boombox finds no
-   DAC, its Status page says so and gives you the exact line to add.
+   identifies itself, such as the Raspberry Pi DAC+, needs no line at all. Without a DAC the
+   Boombox plays through the television, or the headphone jack, and its Status page says so.
 3. On the Pi, download the Boombox and install it:
 
 ```
@@ -92,7 +92,7 @@ the Boombox's page reachable from outside your home.
 
 ### Name it
 
-**Settings → This Boombox → Name.** Call it after the room: "Kitchen", "Bedroom". The name is
+**Settings → This Boombox → Name.** A new one is called "Boombox". Call it after the room: "Kitchen", "Bedroom". The name is
 what it is called in the remotes, in Track Twelve, on the buttons that play music ("Play in Kitchen")
 and on the network.
 
@@ -150,12 +150,13 @@ with the time it was last tried. **Stop trying** is for a library that is never 
 
 **Settings → Sound.**
 
-- **Output:** a DAC board is found by itself. The headphone jack and HDMI are there to choose,
-  and are never used unless you choose them.
+- **Output:** the Boombox chooses by itself: a DAC board if there is one, then a television that
+  plays sound, then the headphone jack. The page says which it is using. Choose another and it
+  stays with your choice.
 - **Desktop sound**, on a Pi with its desktop: the Boombox plays through the desktop's own sound,
   so a video in the browser and the Boombox can play at once. It goes wherever the desktop
   sends its sound, which you choose from the volume icon on the desktop’s taskbar, and the
-  desktop's volume sits on top of the Boombox's. Without a DAC it is chosen by itself. It is not
+  desktop's volume sits on top of the Boombox's. Without a DAC it is chosen by itself, before a television. It is not
   bit-perfect, since the desktop mixes and resamples; choose HDMI or the headphone jack directly
   for that, and nothing else can play through it while the Boombox does. Somebody has to be
   signed in to the desktop, which Raspberry Pi OS does by itself at boot.
@@ -403,6 +404,10 @@ sudo systemctl restart tracktwelve-boombox
 
 `sudo apt remove tracktwelve-boombox` removes the program and keeps its settings, so a reinstall
 picks up where it left off. `sudo apt purge tracktwelve-boombox` removes the settings too.
+
+Both leave `/var/lib/tracktwelve-boombox`: the queue, the password, the phones it knows, and any
+plays your library has not received yet. Disconnect the library first if you are giving the Pi
+away, then purge, and delete that folder.
 
 ### When something is wrong
 
